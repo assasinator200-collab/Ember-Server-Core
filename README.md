@@ -1,35 +1,53 @@
 # Ember Server Core
 
-Серверное ядро MineWorld с поддержкой плагинов. Ember 1.8 для Alpha 13, протокол 22.
+**Ember 1.9** · MineWorld Alpha 14 — Echoes of the Wild · Windows x64
 
-**[Скачать ESC.v1.8.zip](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.8/ESC.v1.8.zip)** · [Описание релиза](https://github.com/assasinator200-collab/Ember-Server-Core/releases/tag/v1.8) · [Все версии](https://github.com/assasinator200-collab/Ember-Server-Core/releases)
+[**Скачать ESC.v1.9.zip**](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.9/ESC.v1.9.zip) · [Описание выпуска](https://github.com/assasinator200-collab/Ember-Server-Core/releases/tag/v1.9) · [Все версии](https://github.com/assasinator200-collab/Ember-Server-Core/releases) · [EmberHost](https://emberhost.saldecraft.ru/)
 
-## Возможности
+Игровой протокол: 23
+Клиенты MineWorld: Alpha 14
 
-Выделенный сервер MineWorld с консолью, TPS, списком игроков, белым списком, сохранением мира и загрузкой плагинов. Для сервера без плагинов есть [Granite](https://github.com/assasinator200-collab/Granite-Server-Core).
+Ember запускает выделенный сервер с поддержкой плагинов на GDScript. Можно добавить свои команды, реагировать на вход игроков, использовать таймеры и хранить настройки отдельно для каждого плагина.
 
-## Совместимость и установка
+## Установка и обновление
 
-Ember 1.8 · MineWorld Alpha 13 для Windows и Android · игровой протокол **22**.
+1. Для обновления выполните `save` и `stop`. Дождитесь остановки сервера и сделайте копию всей папки, включая мир, данные игроков, плагины и настройки.
+2. Распакуйте `ESC.v1.9.zip`. Файлы `Ember.exe` и `Ember.pck` должны находиться рядом и относиться к одному выпуску.
+3. Откройте `Start.cmd` для локального управления. Для запуска без окна используйте `Ember.exe --headless -- --autostart`.
+4. Подключитесь из [MineWorld для Windows](https://github.com/assasinator200-collab/MineWorld/releases/tag/v14) или [MineWorld для Android](https://github.com/assasinator200-collab/MineWorld-Mobile/releases/tag/v14). Для этой версии требуются клиент Alpha 14 и ядро 1.9.
 
-1. Распакуйте архив целиком на Windows x64.
-2. Запустите `Ember.exe` или `Start.cmd` для локального управления. Для запуска без окна используйте `Ember.exe --headless -- --autostart`.
-3. При обновлении остановите сервер, замените EXE и PCK и снова запустите сервер. Сохраните миры, настройки и папку плагинов.
+## Что изменилось в 1.9
+
+- Для новых обычных миров доступны кедровый лес и светящиеся пещеры. У ранее созданных миров сохраняется прежний генератор.
+- Сервер хранит состояние кострищ, сумок и ящиков, рост детёнышей и владельца приручённого волка.
+- Несколько игроков могут одновременно работать с разными ячейками одного сундука. При конфликте одной ячейки сервер подтверждает одну операцию.
+- Исправили потерю последнего переноса вещей при остановке, зависание при несовпадении версии и задержки команд из панели.
+- Игроки могут пользоваться [MineWorld Sound Studio](https://github.com/assasinator200-collab/MineWorld/blob/main/ALPHA_14.md#mineworld-sound-studio) локально. Голосовые записи серверу не передаются.
 
 ## Плагины и API
 
-- [Документация Ember Plugin API v1](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.8/EMBER_PLUGIN_API.md).
-- [Пример Welcome.gd](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.8/Welcome.gd). Поместите файл в каталог `plugins` и перезапустите сервер. Проверьте загрузку через `plugins` и вызовите `welcome`.
-- API предоставляет команды, события, таймеры, настройки, работу с игроками и блоками, выдачу предметов через `give_item`.
+[Читать документацию API v1](EMBER_PLUGIN_API.md) · [Скачать документацию](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.9/EMBER_PLUGIN_API.md) · [Скачать пример Welcome.gd](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.9/Welcome.gd)
+
+Скопируйте `Welcome.gd` в папку `plugins` остановленного сервера. После запуска введите `plugins`, затем `welcome` в консоли или `/welcome` в игровом чате. Сообщение можно поменять в `plugins/Welcome/config.yml`.
+
+API предоставляет события, регистрацию команд, таймеры, работу с игроками и миром. Для выдачи предмета используйте `give_item` и проверяйте результат. Драйвер MySQL подключает разработчик плагина. Устанавливайте только доверенный код.
 
 ## Консоль и хостинг
 
-Панель может отправлять команды через stdin или `console/inbox` и читать состояние из `status.json`. Примеры команд: `help`, `list`, `tps`, `save`, `plugins`. [Панель EmberHost](https://emberhost.saldecraft.ru/)
+| Команда | Что проверить |
+| --- | --- |
+| `list` | Число игроков и их ники |
+| `tps` | Текущая скорость работы сервера при цели 20 тиков в секунду |
+| `say Привет!` | Сообщение появится в игровом чате |
+| `whitelist list` | Состояние белого списка и его участники |
+| `help` | Доступные команды |
+| `save` и `stop` | Ручное сохранение и штатная остановка |
+| `plugins` | Имена, версии и состояние плагинов |
 
-## Проекты MineWorld
+Панель читает `status.json` в рабочей папке сервера. В нём есть `running`, `timestamp`, `online`, `players`, `max_players`, `tps`, `whitelist`, `protocol` и `game_version`. Для передачи команды используйте стандартный ввод или файл в `console/inbox`. Запишите команду в UTF-8 во временный файл, затем переименуйте его в уникальный файл с расширением `.cmd`. Ответ смотрите в `logs/latest.log`.
 
-[Игра для Windows](https://github.com/assasinator200-collab/MineWorld) · [Лаунчер](https://github.com/assasinator200-collab/MineWorld-Launcher) · [Android](https://github.com/assasinator200-collab/MineWorld-Mobile) · [Granite](https://github.com/assasinator200-collab/Granite-Server-Core) · [Ember](https://github.com/assasinator200-collab/Ember-Server-Core)
+Вход с локальным ником не подтверждает личность игрока. Для общедоступного сервера предусмотрите отдельную проверку доступа. Не публикуйте папку консоли и файлы настроек.
 
 ## Обратная связь
 
-[Сообщить об ошибке](https://github.com/assasinator200-collab/Ember-Server-Core/issues). Укажите версию, платформу и шаги воспроизведения. Если есть журнал или скриншот, приложите его.
+[Сообщить об ошибке](https://github.com/assasinator200-collab/Ember-Server-Core/issues). Укажите версии клиента и ядра, способ запуска и шаги для повторения. Перед отправкой удалите из журнала адреса игроков и реквизиты подключения.
