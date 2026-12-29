@@ -1,12 +1,12 @@
 # Ember Plugin API v1
 
-**Ember 1.9 · MineWorld Alpha 14 · игровой протокол 23**
+**Ember 1.10 · MineWorld Alpha 15 · игровой протокол 24**
 
 Версия API плагинов остаётся равной 1. Плагины работают на сервере Ember. Granite запускается без загрузчика плагинов.
 
 ## Установка на хостинге
 
-1. Скачайте [Welcome.gd](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.9/Welcome.gd) или возьмите его из корня `ESC.v1.9.zip`.
+1. Возьмите файл `Welcome.gd` из корня `ESC.v1.10.zip` или из папки `examples/ember/` в исходном проекте.
 2. Остановите сервер и поместите файл в `plugins/Welcome.gd` рядом с папкой мира. Копия в корне архива служит примером и сама не включается.
 3. Запустите Ember. Выполните `plugins` и `welcome` в консоли хостинга. В игре введите `/welcome`. При входе игрок также получит личное приветствие.
 4. Чтобы поменять текст, остановите сервер, измените `message` в `plugins/Welcome/config.yml` и снова запустите сервер.

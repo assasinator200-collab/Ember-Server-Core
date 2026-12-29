@@ -1,32 +1,41 @@
 # Ember Server Core
 
-**Ember 1.9** · MineWorld Alpha 14 — Echoes of the Wild · Windows x64
+**Ember 1.10** · MineWorld Alpha 15 — Beyond the Horizon · Windows x64
 
-[**Скачать ESC.v1.9.zip**](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.9/ESC.v1.9.zip) · [Описание выпуска](https://github.com/assasinator200-collab/Ember-Server-Core/releases/tag/v1.9) · [Все версии](https://github.com/assasinator200-collab/Ember-Server-Core/releases) · [EmberHost](https://emberhost.saldecraft.ru/)
+[**Скачать ESC.v1.10.zip**](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.10/ESC.v1.10.zip) · [Описание выпуска](https://github.com/assasinator200-collab/Ember-Server-Core/releases/tag/v1.10) · [Все версии](https://github.com/assasinator200-collab/Ember-Server-Core/releases) · [EmberHost](https://emberhost.saldecraft.ru/)
 
-Игровой протокол: 23
-Клиенты MineWorld: Alpha 14
+Игровой протокол: 24
+Клиенты MineWorld: Alpha 15
 
 Ember запускает выделенный сервер с поддержкой плагинов на GDScript. Можно добавить свои команды, реагировать на вход игроков, использовать таймеры и хранить настройки отдельно для каждого плагина.
 
 ## Установка и обновление
 
 1. Для обновления выполните `save` и `stop`. Дождитесь остановки сервера и сделайте копию всей папки, включая мир, данные игроков, плагины и настройки.
-2. Распакуйте `ESC.v1.9.zip`. Файлы `Ember.exe` и `Ember.pck` должны находиться рядом и относиться к одному выпуску.
+2. Распакуйте `ESC.v1.10.zip`. Файлы `Ember.exe` и `Ember.pck` должны находиться рядом и относиться к одному выпуску.
 3. Откройте `Start.cmd` для локального управления. Для запуска без окна используйте `Ember.exe --headless -- --autostart`.
-4. Подключитесь из [MineWorld для Windows](https://github.com/assasinator200-collab/MineWorld/releases/tag/v14) или [MineWorld для Android](https://github.com/assasinator200-collab/MineWorld-Mobile/releases/tag/v14). Для этой версии требуются клиент Alpha 14 и ядро 1.9.
+4. Подключитесь из [MineWorld для Windows](https://github.com/assasinator200-collab/MineWorld/releases/tag/v15) или [MineWorld для Android](https://github.com/assasinator200-collab/MineWorld-Mobile/releases/tag/v15). Для этой версии требуются клиент Alpha 15 и ядро 1.10.
 
-## Что изменилось в 1.9
+## Что изменилось в 1.10
 
-- Для новых обычных миров доступны кедровый лес и светящиеся пещеры. У ранее созданных миров сохраняется прежний генератор.
-- Сервер хранит состояние кострищ, сумок и ящиков, рост детёнышей и владельца приручённого волка.
-- Несколько игроков могут одновременно работать с разными ячейками одного сундука. При конфликте одной ячейки сервер подтверждает одну операцию.
-- Исправили потерю последнего переноса вещей при остановке, зависание при несовпадении версии и задержки команд из панели.
-- Игроки могут пользоваться [MineWorld Sound Studio](https://github.com/assasinator200-collab/MineWorld/blob/main/ALPHA_14.md#mineworld-sound-studio) локально. Голосовые записи серверу не передаются.
+- Сервер поддерживает три новых биома, восемь типов построек, 40 блоков, 30 предметов и шесть видов существ. В старых мирах сохранён прежний генератор. Для новых территорий создайте обычный мир в Alpha 15.
+- Лодка вмещает рулевого и пассажира. Сервер назначает места, передаёт управление пассажиру при выходе рулевого, сохраняет состояние корпуса и освобождает место при обрыве связи.
+- Карты, отметки и записи журнала сохраняются отдельно для каждого игрока. Состояние запертых дверей, ловушек, тайников и боя с Хранителем общее.
+- Сервер проверяет материалы для ковки, доступное место, выбор ремонтируемой вещи, износ инструмента и расход заточки. Сундук путешественника поддерживает 54 ячейки.
+- Записи Sound Studio 2.0 остаются на устройстве игрока. По сети передаётся игровое событие, каждый клиент применяет свой звуковой пакет.
+
+## Исправления
+
+- Исправили двойное списание ключа при одновременном открытии двери, повторную выдачу трофеев и восстановление уже забранных вещей после перезапуска.
+- Исправили подсчёт урона от падения при возрождении. Клиент с другой версией протокола получает объяснение до создания данных игрока.
+- Число игроков, чанков и мобов в `status.json` теперь относится к одному моменту. До первого замера TPS ядро не подставляет 20. При штатном завершении число подключённых игроков сбрасывается.
+- Убрали фоновую генерацию участков мира, которую запускал поиск декоративных книг на пустом сервере. Обработка очереди команд распределена по кадрам. Автосохранение продолжает работать без повторяющихся сообщений об успехе. Команда `save` выводит подтверждение.
+
+[Подробности выпуска](https://github.com/assasinator200-collab/Ember-Server-Core/releases/tag/v1.10) · [Справочник Alpha 15](https://github.com/assasinator200-collab/MineWorld/blob/main/ALPHA_15.md)
 
 ## Плагины и API
 
-[Читать документацию API v1](EMBER_PLUGIN_API.md) · [Скачать документацию](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.9/EMBER_PLUGIN_API.md) · [Скачать пример Welcome.gd](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.9/Welcome.gd)
+[Читать документацию API v1](EMBER_PLUGIN_API.md) · [Скачать документацию](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.10/EMBER_PLUGIN_API.md) · [Скачать пример Welcome.gd](https://github.com/assasinator200-collab/Ember-Server-Core/releases/download/v1.10/Welcome.gd)
 
 Скопируйте `Welcome.gd` в папку `plugins` остановленного сервера. После запуска введите `plugins`, затем `welcome` в консоли или `/welcome` в игровом чате. Сообщение можно поменять в `plugins/Welcome/config.yml`.
 
@@ -44,7 +53,7 @@ API предоставляет события, регистрацию коман
 | `save` и `stop` | Ручное сохранение и штатная остановка |
 | `plugins` | Имена, версии и состояние плагинов |
 
-Панель читает `status.json` в рабочей папке сервера. В нём есть `running`, `timestamp`, `online`, `players`, `max_players`, `tps`, `whitelist`, `protocol` и `game_version`. Для передачи команды используйте стандартный ввод или файл в `console/inbox`. Запишите команду в UTF-8 во временный файл, затем переименуйте его в уникальный файл с расширением `.cmd`. Ответ смотрите в `logs/latest.log`.
+Панель читает `status.json` в рабочей папке сервера. В нём есть `running`, `timestamp`, `online`, `players`, `max_players`, `chunks`, `mobs`, `tps`, `whitelist`, `protocol` и `game_version`. Для передачи команды используйте стандартный ввод или файл в `console/inbox`. Запишите команду в UTF-8 во временный файл, затем переименуйте его в уникальный файл с расширением `.cmd`. Ответ смотрите в `logs/latest.log`.
 
 Вход с локальным ником не подтверждает личность игрока. Для общедоступного сервера предусмотрите отдельную проверку доступа. Не публикуйте папку консоли и файлы настроек.
 
